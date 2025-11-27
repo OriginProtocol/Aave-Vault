@@ -33,9 +33,9 @@ contract Deploy is Script {
     }
 
     function run() external {
-        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
+        // require(vm.envExists("DEPLOYER_ADDRESS"), "DEPLOYER_ADDRESS env var not set");
+        address deployerAddress = vm.envAddress("DEPLOYER_ADDRESS");
 
-        address deployerAddress = vm.addr(deployerPrivateKey);
         console.log("Deployer address: ", deployerAddress);
         console.log("Deployer balance: ", deployerAddress.balance);
         console.log("BlockNumber: ", block.number);
@@ -47,7 +47,7 @@ contract Deploy is Script {
             "Initial deposit not set. This prevents a frontrunning attack, please set a non-trivial initial deposit."
         );
 
-        vm.startBroadcast(deployerPrivateKey);
+        vm.startBroadcast(deployerAddress);
 
         // Deploy the implementation, which disables initializers on construction
         vault = new ATokenVault(
