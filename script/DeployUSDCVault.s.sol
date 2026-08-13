@@ -14,8 +14,8 @@ contract DeployUSDCVault is Script {
     address constant UNDERLYING_ASSET_ADDRESS = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48; // USDC
     uint16 constant REFERRAL_CODE = 0;
     address constant AAVE_POOL_ADDRESSES_PROVIDER_ADDRESS = 0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e;
-    address constant PROXY_ADMIN_ADDRESS = 0xbe2AB3d3d8F6a32b96414ebbd865dBD276d3d899; // 5/8
-    address constant OWNER_ADDRESS = 0xbe2AB3d3d8F6a32b96414ebbd865dBD276d3d899; // 5/8
+    address constant PROXY_ADMIN_ADDRESS = 0x35918cDE7233F2dD33fA41ae3Cb6aE0e42E0e69F; // Timelock
+    address constant OWNER_ADDRESS = 0x35918cDE7233F2dD33fA41ae3Cb6aE0e42E0e69F; // Timelock
     string constant SHARE_NAME = "Wrapped aUSDC";
     string constant SHARE_SYMBOL = "waUSDC";
     uint256 constant FEE = 0;
